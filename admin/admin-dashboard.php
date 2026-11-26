@@ -148,7 +148,7 @@ $recentUsers = $dashboard->getRecentUsers(5);
 
 
                    <!-- show message succsses pe erreur here  -->
-                    <?php if (isset($_SESSION['user_success'])): ?>
+                 <?php if (isset($_SESSION['user_success'])): ?>
                         <div class="alert-success">
                             <?= $_SESSION['user_success']; ?>
                         </div>
@@ -161,7 +161,6 @@ $recentUsers = $dashboard->getRecentUsers(5);
                         </div>
                         <?php unset($_SESSION['user_error']); ?>
                 <?php endif; ?>
-
 
 
 
@@ -207,62 +206,70 @@ $recentUsers = $dashboard->getRecentUsers(5);
             <div class="alert alert-success">
                 <?php echo $_SESSION['success']; ?>
             </div>
+
             <?php unset($_SESSION['success']); ?>
         <?php endif; ?>
 
 
-                        <table class="mini-table">
-                    <thead>
-                        <tr>
-                            <th>Sender</th>
-                            <th>Subject</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-              </thead>
-                      <tbody>
-                                <?php if (empty($recentUnread)): ?>
-                                    <tr><td colspan="4" style="text-align:center;">No new unread messages.</td></tr>
-                                <?php else: ?>
-                                    <?php foreach ($recentUnread as $msg): ?>
-                                        <tr>
-                                            <td><?php echo htmlspecialchars($msg['name']); ?></td>
-                                            
-                                            <td>
-                                                <?php echo htmlspecialchars(mb_strimwidth($msg['subject'], 0, 23,"...")); ?>
-                                            </td>
-                                            
-                                            <td>
-                                                <?php 
-                                                $isRead = ($msg['status'] === 'read');
-                                                $colorClass = $isRead ? 'green' : 'badge-unread';
-                                                ?>
-                                                <span class="badge  <?php echo $colorClass; ?>">
-                                                    <?php echo ucfirst(htmlspecialchars($msg['status'])); ?>
-                                                </span>
-                                            </td>
-                                            
-                                           <td>
+     <table class="mini-table">
+            <thead>
+                 <tr>
+                    <th>Sender</th>
+                     <th>Subject</th>
+                        <th>Status</th>
+                    <th>Action</th>
+                </tr>
+           </thead>
 
-                                                <a href="setReadMessages.php?id=<?php echo $msg['id_message']; ?>" class="  btn btn-icon" title="Mark as Read">
-                                                       Read
-                                                </a>
+             <tbody>
+                <?php if (empty($recentUnread)): ?>
+                    <tr>
+                        <td colspan="4" style="text-align:center;">No new unread messages.</td>
+                    </tr>
+                      <?php else: ?>
+                      <?php foreach ($recentUnread as $msg): ?>
+                    <tr>
+
+                             <td>
+                                <?php echo htmlspecialchars($msg['name']); ?>
+                            </td>
+                                            
+                             <td>
+                                 <?php echo htmlspecialchars(mb_strimwidth($msg['subject'], 0, 23,"...")); ?>
+                             </td>
+                                            
+                             <td>
+                                <?php 
+                                  $isRead = ($msg['status'] === 'read');
+                                  $colorClass = $isRead ? 'green' : 'badge-unread';
+                                 ?>
+
+                                <span class="badge  <?php echo $colorClass; ?>">
+                                    <?php echo ucfirst(htmlspecialchars($msg['status'])); ?>
+                                </span>
+
+                             </td>  
+
+                            <td>
+                               <a href="setReadMessages.php?id=<?php echo $msg['id_message']; ?>" class="  btn btn-icon" title="Mark as Read">
+                                   Read
+                               </a>
                                         
 
-                                                <a href="deleteMessages.php?id=<?php echo $msg['id_message']; ?>" 
-                                                         class="btn btn-delete" 
-                                                          title="Delete"
-                                                        onclick="return confirm('are you sure to delete this message ?');">
-                                                     Delete
-                                                 </a> 
-                                          </td>
-                                     </tr>
-                                  <?php endforeach; ?>
-                             <?php endif; ?>
-                </tbody>
-            </table>
-            </div>
-        </div>
+                               <a href="deleteMessages.php?id=<?php echo $msg['id_message']; ?>" 
+                                        class="btn btn-delete" 
+                                          title="Delete"
+                                         onclick="return confirm('are you sure to delete this message ?');">
+                                        Delete
+                                </a> 
+                             </td>
+                    </tr>
+                         <?php endforeach; ?>
+                      <?php endif; ?>
+            </tbody>
+          </table>
+         </div>
+    </div>
 
     </div>
 </div>
@@ -271,8 +278,10 @@ $recentUsers = $dashboard->getRecentUsers(5);
  </div> 
 
 <?php 
-include 'includes/footer.php'; 
+   include 'includes/footer.php'; 
 ?>
+
 
 </body>
 </html>
+

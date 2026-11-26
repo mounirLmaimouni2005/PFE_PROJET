@@ -1,12 +1,16 @@
+<?php
+$footer_script_path = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
+$footer_app_base = (strpos($footer_script_path, '/properties/') !== false) ? '../' : '';
+?>
 <footer class="main-footer">
-       <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="../js/main.js"></script>
-        <script src="../js/owner.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="<?php echo $footer_app_base; ?>js/main.js"></script>
+    <script src="<?php echo $footer_app_base; ?>js/owner.js"></script>
 
     <div class="footer-container">
         
         <div class="footer-column footer-about">
-            <a href="index.php" class="footer-logo">
+            <a href="<?php echo $footer_app_base; ?>index.php" class="footer-logo">
                 <span>Rentora</span>
                 <i class="fa-solid fa-building-shield brand-icon"></i> 
             </a>
@@ -16,10 +20,10 @@
         <div class="footer-column footer-links">
             <h3>Quick Links</h3>
             <ul>
-                <li><a href="index.php">Home</a></li>
-                <li><a href="houses.php">All Houses</a></li>
-                <li><a href="contact.php">Contact Us</a></li>
-                <li><a href="terms.php" class="terms-link">Terms & Conditions</a></li>
+                <li><a href="<?php echo $footer_app_base; ?>landinPage.php">Home</a></li>
+                <li><a href="<?php echo $footer_app_base; ?>index.php">Properties</a></li>
+                <li><a href="<?php echo $footer_app_base; ?>contact.php">Contact Us</a></li>
+                <li><a href="<?php echo $footer_app_base; ?>contact.php" class="terms-link">Terms & Conditions</a></li>
             </ul>
         </div>
 
@@ -39,6 +43,7 @@
         <p>&copy; <?php echo date('Y'); ?> Rentora. All rights reserved.</p>
     </div>
 </footer>
+
 
 <style>
 
@@ -61,7 +66,7 @@
 }
 
 .footer-column h3 { 
-    color: #2563eb; 
+    color: #059669; 
     font-size: 1.15rem; 
     font-weight: 600; 
     margin-bottom: 20px; 
@@ -71,7 +76,7 @@
     display: inline-flex; 
     align-items: center; 
     gap: 10px; 
-    color: #2563eb; 
+    color: #059669; 
     font-size: 1.4rem; 
     font-weight: 700; 
     text-decoration: none; 
@@ -104,7 +109,7 @@
 }
 
 .footer-links ul li a:hover { 
-    color: #2563eb; 
+    color: #059669; 
     transform: translateX(4px); 
 }
 
@@ -114,7 +119,7 @@
 }
 
 .footer-links ul li a.terms-link:hover { 
-    color: #1e3a8a; 
+    color: #065f46; 
 }
 
 .footer-contact p { 

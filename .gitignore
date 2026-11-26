@@ -1,1 +1,33 @@
+# Existing project rules
 erreurs
+
+# Local backups
+/backups/
+
+# Local diagnostic files
+/phpinfo.php
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Logs and temporary files
+*.log
+.phpunit.cache
+
+# Generated frontend assets
+/public/build/
+
+# Local IDE configuration
+/.vscode/
+# Recursive exclusions for nested applications
+**/vendor/
+**/node_modules/
+**/public/build/
+**/.vscode/
+**/.phpunit.cache

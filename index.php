@@ -31,7 +31,7 @@ $properties = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <title>Rentora - Find Your Perfect Home</title>
     <link rel="stylesheet" href="css/main.css">
 </head>
-<body>
+<body class="indexBody">
 
     <?php include 'includes/header.php'; ?>
 

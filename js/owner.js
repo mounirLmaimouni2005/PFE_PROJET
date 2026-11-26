@@ -157,6 +157,9 @@ document.addEventListener("DOMContentLoaded", function() {
 
 // 1. Read coordinates from the HTML
     let mapData = document.getElementById('map');
+    if (!mapData || !mapData.hasAttribute('data-lat')) {
+        return; // Guard against execution on pages without mapData
+    }
     let lat = parseFloat(mapData.getAttribute('data-lat'));
     let lng = parseFloat(mapData.getAttribute('data-lng'));
 

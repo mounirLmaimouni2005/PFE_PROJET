@@ -47,7 +47,7 @@ locateControl.onAdd = function (map) {
     var btn = L.DomUtil.create('button', 'leaflet-bar leaflet-control');
     btn.type = 'button';
     btn.id = 'btn-locate';
-    btn.innerHTML = '📍 My Current Location';
+    btn.innerHTML = ' My Current Location';
     btn.style.background = '#ffffff';
     btn.style.border = '2px solid #2c3e50';
     btn.style.padding = '8px 12px';
@@ -114,7 +114,6 @@ document.getElementById('btn-locate').addEventListener('click', function() {
             });
     }
 });
-
 
 
 
@@ -294,3 +293,4 @@ form.addEventListener('submit', function(e) {
         submitBtn.innerText = "Save Property";
     });
 });
+

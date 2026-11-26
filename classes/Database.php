@@ -2,10 +2,10 @@
 
 class Database {
 
-   private $host = "127.0.0.1"; 
-    private $dbname = "rentora_db";
+    private $host = "localhost"; 
+    private $dbname = "rentora-db"; 
     private $username = "root";
-    private $password = "";
+    private $password = "13737115";
 
     private $pdo;
 
@@ -45,7 +45,7 @@ class Database {
    
     private function logError($message) {
 
-        $file = __DIR__ . "/../storage/logs/errors.log";
+        $file = __DIR__ . "/../erreurs/erreurs.log";
 
         $log = "[" . date("Y-m-d H:i:s") . "] DATABASE ERROR: " . $message . PHP_EOL;
 

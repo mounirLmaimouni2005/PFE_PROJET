@@ -41,7 +41,7 @@ $images = $adminDashboard->getImagesByProperty($id);
         <div class="property-data">
             <h3>Property Details</h3>
             <p><strong>Description:</strong> <?= nl2br(htmlspecialchars($property['discription'])); ?></p>
-            <p><strong>Price:</strong> <?= number_format($property['price'], 2); ?> DH</p>
+            <p><strong>Prix:</strong> <?= number_format($property['price'], 2); ?> DH</p>
             <p><strong>Type:</strong> <?= htmlspecialchars($property['type']); ?></p>
             <p><strong>Rooms:</strong> <?= htmlspecialchars($property['rooms']); ?></p>
             <p><strong>Bathrooms:</strong> <?= htmlspecialchars($property['bathrooms']); ?></p>
@@ -86,7 +86,7 @@ $images = $adminDashboard->getImagesByProperty($id);
     </div> 
         
               <a href="<?= $whatsappUrl; ?>" target="_blank" class="whatsapp-btn">
-                  Contactez-moi
+                  Contact me
              </a>
 
         </div>

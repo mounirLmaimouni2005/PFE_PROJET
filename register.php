@@ -156,6 +156,68 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/main.css">
 </head>
+    <style>
+        html, body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            background-color: #faf8f5;
+        }
+        .registerBody {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            background-color: #faf8f5;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+        .registerBody .main-header {
+            background-color: #ffffff !important;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            min-height: 80px;
+            padding: 0 5%;
+        }
+        .registerBody .main-header .logo-text {
+            color: #0f172a !important;
+        }
+        .registerBody .main-header .nav-link {
+            color: #475569 !important;
+        }
+        .registerBody .main-header .nav-link:hover,
+        .registerBody .main-header .nav-link.active {
+            color: #059669 !important;
+        }
+        .registerBody .main-header .mobile-menu-btn {
+            color: #0f172a !important;
+            background: #f1f5f9 !important;
+            border: 1px solid #e2e8f0 !important;
+        }
+        .register-main-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 100vw;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+        .register-wrapper {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            max-width: 920px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+        }
+    </style>
 <body class="registerBody">
     
 <?php
